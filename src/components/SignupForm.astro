@@ -1,0 +1,78 @@
+---
+---
+
+<section id="signup" class="section" aria-labelledby="signup-title">
+  <div class="container signup">
+    <div class="signup__intro">
+      <span class="eyebrow">Get started</span>
+      <h2 id="signup-title">Start your free trial</h2>
+      <p>Tell us where to send your account details. You can connect your Shopify store right after.</p>
+    </div>
+
+    <div class="signup__panel">
+      <form id="signup-form" class="signup-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" autocapitalize="words" maxlength="100" required aria-describedby="name-error" />
+          <p id="name-error" class="field__error" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" maxlength="254" required aria-describedby="email-error" />
+          <p id="email-error" class="field__error" role="alert" hidden></p>
+        </div>
+        <button class="button button--primary signup-form__submit" type="submit">Start free trial</button>
+      </form>
+
+      <div id="signup-success" class="signup-success" role="status" tabindex="-1" hidden>
+        <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#d1fae5" /><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#047857" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <h3>You're on the list</h3>
+        <p>Thanks for signing up. We'll email you the next steps to translate your store.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/signup';
+</script>
+
+<style>
+  .signup { display: grid; gap: var(--space-8); align-items: start; max-width: 960px; }
+  .signup__intro h2 { font-size: var(--text-h2); }
+  .signup__intro p { margin-top: var(--space-4); font-size: var(--text-lg); color: var(--color-navy-500); }
+  .signup__panel {
+    padding: var(--space-8);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+  }
+  .signup-form { display: grid; gap: var(--space-6); }
+  .field { display: grid; gap: var(--space-2); }
+  .field label { font-weight: 600; color: var(--color-navy-900); }
+  .field input {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--space-3) var(--space-4);
+    font: inherit;
+    font-size: var(--text-base); /* 16px+ prevents iOS zoom on focus */
+    color: var(--color-navy-900);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+  }
+  .field input:focus-visible { outline: 3px solid rgb(4 120 87 / 0.35); outline-offset: 0; border-color: var(--color-emerald-700); }
+  .field input[aria-invalid='true'] { border-color: var(--color-red-700); }
+  .field__error { font-size: var(--text-sm); font-weight: 500; color: var(--color-red-700); }
+  .signup-form__submit { width: 100%; }
+  .signup-success { text-align: center; padding-block: var(--space-4); }
+  .signup-success:focus { outline: none; }
+  .signup-success svg { margin: 0 auto var(--space-4); }
+  .signup-success h3 { font-size: var(--text-xl); }
+  .signup-success p { margin-top: var(--space-2); color: var(--color-navy-500); }
+
+  @media (min-width: 900px) {
+    .signup { grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+  }
+</style>

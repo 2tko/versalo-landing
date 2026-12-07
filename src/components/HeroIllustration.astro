@@ -1,0 +1,54 @@
+---
+/* Lightweight inline SVG: one Shopify-style storefront card rendered in several languages. */
+const languages = [
+  { code: 'EN', label: 'Summer linen shirt', cta: 'Add to cart' },
+  { code: 'DE', label: 'Sommerhemd aus Leinen', cta: 'In den Warenkorb' },
+  { code: 'JA', label: '夏のリネンシャツ', cta: 'カートに追加' },
+];
+---
+
+<svg class="hero-illustration" viewBox="0 0 520 420" width="520" height="420" role="img" aria-labelledby="hero-illustration-title">
+  <title id="hero-illustration-title">A Shopify product page shown in English, German and Japanese</title>
+
+  {languages.map((lang, i) => {
+    const x = 40 + i * 70;
+    const y = 20 + i * 52;
+    const isFront = i === languages.length - 1;
+    return (
+      <g transform={`translate(${x} ${y})`}>
+        <rect x="0" y="8" width="340" height="270" rx="16" fill="#0b1b3a" opacity="0.06" />
+        <rect width="340" height="270" rx="16" fill="#fff" stroke="#e2e7ef" />
+        <rect x="0" y="0" width="340" height="36" rx="16" fill="#f6f8fb" />
+        <rect x="0" y="20" width="340" height="16" fill="#f6f8fb" />
+        <circle cx="20" cy="18" r="4.5" fill="#c5cddb" />
+        <circle cx="35" cy="18" r="4.5" fill="#c5cddb" />
+        <circle cx="50" cy="18" r="4.5" fill="#c5cddb" />
+        <rect x="262" y="8" width="64" height="20" rx="10" fill={isFront ? '#047857' : '#d1fae5'} />
+        <text x="294" y="22" text-anchor="middle" font-size="11" font-weight="700" fill={isFront ? '#fff' : '#065f46'} font-family="system-ui, sans-serif">{lang.code}</text>
+        <rect x="20" y="54" width="130" height="150" rx="10" fill="#ecfdf5" />
+        <path d="M58 92h54l12 18-14 8v56H60v-56l-14-8z" fill="#34d399" opacity="0.85" />
+        <text x="166" y="76" font-size="14" font-weight="700" fill="#0b1b3a" font-family="system-ui, sans-serif">{lang.label}</text>
+        <text x="166" y="100" font-size="13" fill="#4b5a78" font-family="system-ui, sans-serif">$48.00</text>
+        <rect x="166" y="116" width="150" height="8" rx="4" fill="#e2e7ef" />
+        <rect x="166" y="132" width="120" height="8" rx="4" fill="#e2e7ef" />
+        <rect x="166" y="148" width="136" height="8" rx="4" fill="#e2e7ef" />
+        <rect x="166" y="172" width="150" height="32" rx="8" fill="#0b1b3a" />
+        <text x="241" y="193" text-anchor="middle" font-size="12" font-weight="600" fill="#fff" font-family="system-ui, sans-serif">{lang.cta}</text>
+        <rect x="20" y="222" width="300" height="1" fill="#e2e7ef" />
+        <rect x="20" y="238" width="90" height="8" rx="4" fill="#e2e7ef" />
+        <rect x="230" y="238" width="90" height="8" rx="4" fill="#e2e7ef" />
+      </g>
+    );
+  })}
+
+  <g transform="translate(18 300)">
+    <rect width="150" height="44" rx="22" fill="#0b1b3a" />
+    <circle cx="24" cy="22" r="10" fill="#34d399" />
+    <path d="m19.5 22 3 3 6-6" fill="none" stroke="#0b1b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="44" y="27" font-size="13" font-weight="600" fill="#fff" font-family="system-ui, sans-serif">30 languages</text>
+  </g>
+</svg>
+
+<style>
+  .hero-illustration { width: 100%; max-width: 520px; height: auto; margin-inline: auto; }
+</style>

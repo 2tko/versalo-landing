@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Benefits from '../components/Benefits.astro';
+import Pricing from '../components/Pricing.astro';
+import SignupForm from '../components/SignupForm.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Versalo: Translate your Shopify store into 30 languages"
+  description="Versalo translates your whole Shopify store into 30 languages in one click. Reach international shoppers in their own language. Starter plan $19/month."
+  ogTitle="Sell in 30 languages by Friday | Versalo"
+  ogDescription="Translate your Shopify store into 30 languages in one click. Starter plan $19/month."
+>
+  <div id="top"></div>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Benefits />
+    <Pricing />
+    <SignupForm />
+  </main>
+  <Footer />
+</BaseLayout>

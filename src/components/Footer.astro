@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <a class="site-footer__brand" href="#top"><Logo size={24} /><span>Versalo</span></a>
+    <nav aria-label="Footer">
+      <ul role="list">
+        <li><a href="#benefits">Benefits</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#signup">Start free trial</a></li>
+      </ul>
+    </nav>
+    <p class="site-footer__note">© {year} Versalo. A fictional product built as a demo.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--space-12); background: var(--color-navy-900); color: #c9d2e3; }
+  .site-footer__inner { display: grid; gap: var(--space-6); }
+  .site-footer__brand { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 700; font-size: var(--text-lg); color: #fff; text-decoration: none; width: fit-content; }
+  .site-footer ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .site-footer a:not(.site-footer__brand) { color: #e6ebf4; text-decoration: none; display: inline-block; padding-block: var(--space-2); }
+  .site-footer a:hover { text-decoration: underline; }
+  .site-footer__note { font-size: var(--text-sm); color: #a9b4c9; }
+
+  @media (min-width: 768px) {
+    .site-footer__inner { grid-template-columns: auto 1fr auto; align-items: center; }
+    .site-footer nav { justify-self: center; }
+  }
+</style>

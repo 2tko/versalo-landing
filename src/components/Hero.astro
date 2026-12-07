@@ -1,0 +1,41 @@
+---
+import HeroIllustration from './HeroIllustration.astro';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <span class="eyebrow">Translation app for Shopify</span>
+      <h1 id="hero-title">Sell in 30 languages by Friday</h1>
+      <p class="hero__lead">
+        Versalo translates your entire Shopify store into 30 languages in one click, so shoppers abroad can browse
+        and buy in the language they think in. No agencies, no spreadsheets, no rebuilding your theme.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="#signup">Start free trial</a>
+        <a class="button button--secondary" href="#pricing">See pricing</a>
+      </div>
+    </div>
+    <div class="hero__visual">
+      <HeroIllustration />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(var(--space-12), 7vw, var(--space-24));
+    background:
+      radial-gradient(60% 50% at 85% 20%, rgb(52 211 153 / 0.12), transparent 70%),
+      var(--color-surface);
+  }
+  .hero__grid { display: grid; gap: var(--space-12); align-items: center; }
+  .hero h1 { font-size: var(--text-display); letter-spacing: -0.035em; max-width: 13ch; text-wrap: balance; }
+  .hero__lead { margin-top: var(--space-6); font-size: var(--text-lg); color: var(--color-navy-500); max-width: 34rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-8); }
+
+  @media (min-width: 960px) {
+    .hero__grid { grid-template-columns: 1.05fr 1fr; }
+    .hero__lead { font-size: var(--text-xl); }
+  }
+</style>

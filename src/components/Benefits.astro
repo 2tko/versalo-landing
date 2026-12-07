@@ -1,0 +1,60 @@
+---
+const benefits = [
+  {
+    title: 'Your whole store, translated in one click',
+    text: 'Products, collections, pages and checkout text are translated together. Pick your languages, click once, and your store is ready for new markets.',
+    icon: '<path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z"/>',
+  },
+  {
+    title: 'Shoppers feel at home',
+    text: 'Customers browse and check out in their own language. Clear product details in a familiar language make it easier to trust your store and buy.',
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+  },
+  {
+    title: 'New markets in days, not quarters',
+    text: 'Skip months of agency quotes and manual copy-pasting. Open your store to a new country this week and see what sells there.',
+    icon: '<path d="M4 19h16M6 15l4-4 3 3 5-6"/><path d="M14 8h4v4"/>',
+  },
+];
+---
+
+<section id="benefits" class="section" aria-labelledby="benefits-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="eyebrow">Benefits</span>
+      <h2 id="benefits-title">Go international without the busywork</h2>
+    </div>
+    <ul class="benefits" role="list">
+      {benefits.map((b) => (
+        <li class="benefit">
+          <span class="benefit__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={b.icon} />
+          </span>
+          <h3>{b.title}</h3>
+          <p>{b.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .benefits { display: grid; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .benefit {
+    padding: var(--space-8);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+  }
+  .benefit__icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin-bottom: var(--space-6);
+    color: var(--color-emerald-700); background: var(--color-emerald-50);
+    border: 1px solid var(--color-emerald-100); border-radius: var(--radius-sm);
+  }
+  .benefit h3 { font-size: var(--text-xl); }
+  .benefit p { margin-top: var(--space-3); color: var(--color-navy-500); }
+
+  @media (min-width: 768px) { .benefits { grid-template-columns: repeat(3, 1fr); } }
+</style>
